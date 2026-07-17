@@ -486,7 +486,17 @@ fn copy_fields(obj: &mut serde_json::Map<String, Value>, src: &Value, fields: &[
     for &field in fields {
         if let Some(v) = src.get(field) {
             if !v.is_null() {
-                obj.insert(field.to_string(), v.clone());
+                // Hardcover returns ratings at full float precision
+                // (e.g. 4.49784453724909); 2 decimals is plenty for a model.
+                let v = if field == "rating" {
+                    match v.as_f64() {
+                        Some(r) => json!((r * 100.0).round() / 100.0),
+                        None => v.clone(),
+                    }
+                } else {
+                    v.clone()
+                };
+                obj.insert(field.to_string(), v);
             }
         }
     }
