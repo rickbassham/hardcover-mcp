@@ -18,7 +18,7 @@ use serde_json::{json, Map, Value};
 use crate::client::ClientError;
 use crate::server::HardcoverServer;
 use crate::slate::text_to_slate;
-use crate::tools::{client_err, ok_json, tool_err};
+use crate::tools::{client_err, mutation_error, ok_json, tool_err};
 use crate::types::{Privacy, Status};
 
 const FIND_USER_BOOK: &str = r#"
@@ -706,27 +706,6 @@ fn today() -> String {
     Local::now().date_naive().to_string()
 }
 
-/// Extract an in-band mutation error from a custom-action payload. Hardcover
-/// reports failures on HTTP 200 via a non-null `error` string or a non-empty
-/// `errors` list; returns the joined message when present.
-fn mutation_error(payload: &Value) -> Option<String> {
-    if let Some(msg) = payload.get("error").and_then(Value::as_str) {
-        if !msg.is_empty() {
-            return Some(msg.to_string());
-        }
-    }
-    if let Some(arr) = payload.get("errors").and_then(Value::as_array) {
-        let msgs: Vec<String> = arr
-            .iter()
-            .filter_map(|v| v.as_str().map(str::to_string))
-            .collect();
-        if !msgs.is_empty() {
-            return Some(msgs.join("; "));
-        }
-    }
-    None
-}
-
 /// Copy `src[field]` to `obj[field]` for each field, unless absent or JSON
 /// `null`, so shaped results omit nulls rather than emitting them.
 fn copy_non_null(obj: &mut Map<String, Value>, src: &Value, fields: &[&str]) {
@@ -900,29 +879,6 @@ mod tests {
         assert!(validate_date("2026-13-01").is_err());
         assert!(validate_date("07/16/2026").is_err());
         assert!(validate_date("not-a-date").is_err());
-    }
-
-    #[test]
-    fn mutation_error_reads_error_string() {
-        let payload = json!({ "error": "book_id is required", "id": null });
-        assert_eq!(
-            mutation_error(&payload).as_deref(),
-            Some("book_id is required")
-        );
-    }
-
-    #[test]
-    fn mutation_error_reads_errors_array() {
-        let payload = json!({ "errors": ["first", "second"] });
-        assert_eq!(mutation_error(&payload).as_deref(), Some("first; second"));
-    }
-
-    #[test]
-    fn mutation_error_none_on_success() {
-        let payload = json!({ "error": null, "id": 5, "user_book": { "id": 5 } });
-        assert!(mutation_error(&payload).is_none());
-        let empty = json!({ "error": "", "errors": [] });
-        assert!(mutation_error(&empty).is_none());
     }
 
     #[test]

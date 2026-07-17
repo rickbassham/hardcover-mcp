@@ -721,7 +721,7 @@ fn shape_series(series: &Value) -> Value {
 fn shape_series_books(rows: &[Value]) -> Vec<Value> {
     rows.iter()
         .filter_map(|row| {
-            let book = row.get("book")?;
+            let book = row.get("book").filter(|b| !b.is_null())?;
             let mut obj = serde_json::Map::new();
             if let Some(position) = row.get("position") {
                 if !position.is_null() {

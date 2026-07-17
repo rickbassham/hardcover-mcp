@@ -40,7 +40,9 @@ impl HardcoverServer {
             tool_router: Self::profile_router()
                 + Self::search_router()
                 + Self::books_router()
-                + Self::library_router(),
+                + Self::library_router()
+                + Self::lists_router()
+                + Self::journal_router(),
         })
     }
 }
