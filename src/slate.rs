@@ -10,9 +10,6 @@ use serde_json::json;
 /// part of that paragraph's text. Empty/whitespace-only input still produces a
 /// one-element array with an empty-text paragraph, since the API requires a
 /// non-empty `review_slate` array.
-///
-/// Consumed by T5's `write_review` tool; kept dead-code-allowed until then.
-#[allow(dead_code)]
 pub fn text_to_slate(text: &str) -> serde_json::Value {
     let mut paragraphs: Vec<String> = Vec::new();
     let mut current: Vec<&str> = Vec::new();

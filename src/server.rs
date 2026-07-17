@@ -37,7 +37,10 @@ impl HardcoverServer {
         let client = Arc::new(HardcoverClient::new(token)?);
         Ok(Self {
             client,
-            tool_router: Self::profile_router() + Self::search_router() + Self::books_router(),
+            tool_router: Self::profile_router()
+                + Self::search_router()
+                + Self::books_router()
+                + Self::library_router(),
         })
     }
 }

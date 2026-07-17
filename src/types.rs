@@ -1,9 +1,9 @@
 //! Domain enums shared across tools, mapping LLM-friendly string values to the
 //! integer ids the Hardcover GraphQL API expects.
 //!
-//! Not every conversion is wired into a tool yet — later task modules consume
-//! the rest, so the whole vocabulary is allowed to be partially unused for now.
-#![allow(dead_code)]
+//! A couple of `Privacy` conversions are not wired into a tool yet — later task
+//! modules (lists, journal) consume them — so they carry narrow `dead_code`
+//! allows until then.
 
 /// Reading status for a book in the user's library.
 ///
@@ -121,6 +121,7 @@ impl Privacy {
     }
 
     /// Map a Hardcover `privacy_setting_id` back to a privacy setting.
+    #[allow(dead_code)]
     pub fn from_id(id: i64) -> Result<Self, String> {
         match id {
             1 => Ok(Privacy::Public),
@@ -131,6 +132,7 @@ impl Privacy {
     }
 
     /// The string value for this privacy setting.
+    #[allow(dead_code)]
     pub fn as_str(self) -> &'static str {
         match self {
             Privacy::Public => "public",

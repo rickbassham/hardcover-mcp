@@ -50,8 +50,6 @@ impl std::error::Error for ClientError {}
 #[derive(Debug)]
 pub struct HardcoverClient {
     http: reqwest::Client,
-    // Consumed by library/list/journal tools in later tasks.
-    #[allow(dead_code)]
     me_id: OnceCell<i64>,
 }
 
@@ -105,7 +103,6 @@ impl HardcoverClient {
     }
 
     /// The authenticated user's id, fetched once and cached.
-    #[allow(dead_code)]
     pub async fn me_id(&self) -> Result<i64, ClientError> {
         self.me_id
             .get_or_try_init(|| async {

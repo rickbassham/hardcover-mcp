@@ -1,6 +1,7 @@
 //! MCP tool implementations, grouped by domain into router modules.
 
 pub mod books;
+pub mod library;
 pub mod profile;
 pub mod search;
 
