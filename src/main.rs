@@ -4,6 +4,7 @@
 
 mod client;
 mod server;
+mod slate;
 mod tools;
 mod types;
 

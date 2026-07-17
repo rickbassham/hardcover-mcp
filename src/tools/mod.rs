@@ -1,6 +1,8 @@
 //! MCP tool implementations, grouped by domain into router modules.
 
+pub mod books;
 pub mod profile;
+pub mod search;
 
 use rmcp::{model::CallToolResult, model::ContentBlock, ErrorData as McpError};
 
