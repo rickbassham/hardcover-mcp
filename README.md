@@ -144,7 +144,7 @@ make format-check    # cargo fmt --check
 ./scripts/smoke.sh   # protocol smoke test (initialize + tools/list over stdio)
 ```
 
-Releases are automated: pushing a tag matching `v*` (e.g. `v0.1.0`) triggers `.github/workflows/release.yml`, which verifies the tag matches `Cargo.toml`, builds binaries for all six supported targets (macOS, Linux, Windows; x86_64 and arm64), runs tests, publishes to crates.io via [Trusted Publishing](https://crates.io/docs/trusted-publishing) (GitHub OIDC — no long-lived registry token), and creates a GitHub release with the binaries attached. The install scripts in `scripts/` download from the latest release.
+Releases are fully automated by [release-plz](https://release-plz.dev) via `.github/workflows/release.yml`: every merge to `main` updates a rolling release PR that bumps the version and changelog from conventional commits. Merging that release PR builds binaries for all six supported targets (macOS, Linux, Windows; x86_64 and arm64), runs tests, publishes to crates.io via [Trusted Publishing](https://crates.io/docs/trusted-publishing) (GitHub OIDC — no long-lived registry token), and creates the tag and GitHub release with the binaries attached. The install scripts in `scripts/` download from the latest release.
 
 ## License
 
