@@ -1,6 +1,6 @@
 [package]
 name = "hardcover-mcp"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.85"
 description = "MCP server for Hardcover.app — manage your reading library, lists, and journal via the Hardcover GraphQL API"
